@@ -1,5 +1,8 @@
 package com.gohji;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class Game {
@@ -45,6 +48,11 @@ public class Game {
             System.out.println();
             if (Mask.checkingInputtedCharacter(inputtingCharacter(), word, mask)) {
                 System.out.println("верно!");
+                if (!(Arrays.toString(mask).contains("*"))){
+                    System.out.print("ты победил! это ");
+                    System.out.println(word);
+                    return;
+                }
             } else {
                 errorCount++;
                 System.out.println("увы, такой буквы нет");
