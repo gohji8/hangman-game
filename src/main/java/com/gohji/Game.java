@@ -1,6 +1,8 @@
 package com.gohji;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Game {
     private static final String START = "1";
@@ -75,19 +77,25 @@ public class Game {
     }
 
 
-    private static String inputtingCharacter() {
+    private static String inputtingCharacter() { //todo добавить проверку на ввод русских букв и отсутсвие чисел
         System.out.print("введите букву: ");
         String inputCharacter = scanner.nextLine();
+        String regex = "[а-яА-я]";
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(inputCharacter);
+
         while (true) {
-            if (inputCharacter.length() == 1 && !inputCharacter.equals(" ")) {
+            if (inputCharacter.length() == 1 && matcher.find()) {
                 break;
-            } else if (inputCharacter.equals(" ")){
-                System.out.print("вы нажали пробел, введите букву русского алфавита: ");
+            } else if (inputCharacter.isBlank() || !matcher.find()){
+                System.out.print("введите русскую букву: ");
                 inputCharacter = scanner.nextLine();
+                matcher = pattern.matcher(inputCharacter);
             }
             else {
                 System.out.print("ввести можно только одну букву: ");
                 inputCharacter = scanner.nextLine();
+                matcher = pattern.matcher(inputCharacter);
             }
         }
         System.out.println();
