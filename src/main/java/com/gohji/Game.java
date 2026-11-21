@@ -45,7 +45,7 @@ public class Game {
             System.out.printf("количество ошибок: %d", errorCount);
             System.out.println();
 
-            if (Mask.checkingInputtedCharacter(inputtingCharacter(), word, mask)) {
+            if (checkingInputtedCharacter(inputtingCharacter(), word, mask)) {
                 System.out.println("верно!");
                 if (!(Arrays.toString(mask).contains("*"))) {
                     System.out.print("ты победил! это ");
@@ -77,5 +77,16 @@ public class Game {
             }
         }
         return input;
+    }
+
+    private static boolean checkingInputtedCharacter(String inputCharacter, char[] arrayLetters, char[] arrayMask) {
+        boolean check = false;
+        for (int i = 0; i < arrayLetters.length; i++) {
+            if (Character.toLowerCase(arrayLetters[i]) == Character.toLowerCase(inputCharacter.charAt(0))) {
+                Mask.openingMask(i, arrayLetters, arrayMask);
+                check = true;
+            }
+        }
+        return check;
     }
 }
