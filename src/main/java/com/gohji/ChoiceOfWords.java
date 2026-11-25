@@ -14,7 +14,7 @@ public class ChoiceOfWords {
         try (BufferedReader reader = new BufferedReader(new FileReader("src\\main\\resources\\words.txt"))) {
             String word;
             while ((word = reader.readLine()) != null) {
-                words.add(word);
+                words.add(word.toLowerCase());
             }
         } catch (IOException e) {
             System.out.println(e.getMessage());
