@@ -1,22 +1,26 @@
 package com.gohji;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Mask {
-    public static char[] createMask(char[] arrayLetters) {
-        char[] arrayMask = new char[arrayLetters.length];
-        for (int i = 0; i < arrayLetters.length; i++) {
-            arrayMask[i] = '*';
+    public static List<Character> createMask(String randomWord) {
+        List<Character> mask = new ArrayList<>();
+        for (int i = 0; i < randomWord.length(); i++) {
+            mask.add('*');
         }
-        return arrayMask;
+        return mask;
     }
 
-
-
-    public static void openingMask(int characterPlace, char[] arrayLetters, char[] arrayMask) {
-        arrayMask[characterPlace] = arrayLetters[characterPlace];
+    public static void openingMask(int characterPlace, String word, List<Character> mask) {
+        mask.set(characterPlace, word.charAt(characterPlace));
     }
 
-    public static void printMask(char[] arrayMask) {
+    public static void printMask(List<Character> mask) {
         System.out.print("Загаданное слово: ");
-        System.out.println(arrayMask);
+        for (int i = 0; i < mask.size(); i++) {
+            System.out.print(mask.get(i));
+        }
+        System.out.println();
     }
 }
