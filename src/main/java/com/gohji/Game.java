@@ -7,16 +7,14 @@ import java.util.regex.Pattern;
 public class Game {
     private static final String START = "1";
     private static final String EXIT = "2";
-    private static final String MENU = """
+    private static final String GAME_NAME = """
                  HANGMAN
             =================
+            """;
+    private static final String MENU = """
             for start press 1
             for exit press 2
             """;
-    private static final String MENU_ERROR = """
-            for start press 1
-            for exit press 2
-            """; //todo сомнительный нейминг
     private static final Scanner scanner = new Scanner(System.in);
     private static final Set<String> enteredCharacters = new LinkedHashSet<>();
     private static int errorCount = 0;
@@ -24,18 +22,19 @@ public class Game {
     private static String inputtedLetter;
 
     public static void startGame() {
+        System.out.print(GAME_NAME);
         System.out.print(MENU);
 
         while (true) {
             String choicePlayer = scanner.nextLine();
             if (choicePlayer.equals(START)) {
                 startGameLoop();
-                System.out.print(MENU_ERROR);
+                System.out.print(MENU);
             } else if (choicePlayer.equals(EXIT)) {
                 System.out.println("bye!");
                 break;
             } else {
-                System.out.print(MENU_ERROR);
+                System.out.print(MENU);
             }
         }
     }

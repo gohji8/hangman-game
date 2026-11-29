@@ -21,7 +21,7 @@ public class WordChoice {
         }
     }
 
-    public static String returnRandomWord() {
+    public static String getRandomWord() {
         readFile();
         String randomWord;
         do {
