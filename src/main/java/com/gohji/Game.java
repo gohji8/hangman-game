@@ -58,26 +58,24 @@ public class Game {
                 System.out.println("верно!");
                 enteredCharacters.add(inputtedLetter);
                 Mask.openMask(inputtedLetter, word, mask);
-                if (!(mask.contains('*'))) {
-                    System.out.printf("ты победил! это %s", word);
-                    System.out.println();
-                    enteredCharacters.clear();
-                    return;
-                }
             } else {
                 errorCount++;
                 enteredCharacters.add(inputtedLetter);
                 System.out.println("увы, такой буквы нет");
             }
-        } while (errorCount < 6);
+        } while (errorCount < 6 && mask.contains('*'));
         {
-            gameOver();
+            finishGame();
         }
     }
 
-    private static void gameOver() {
-        HangmanRender.render(errorCount);
-        System.out.printf("проиграл! Было загадано слово: %s", word);
+    private static void finishGame() {
+        if (errorCount < 6) {
+            System.out.printf("ты победил! это %s", word);
+        } else {
+            HangmanRender.render(errorCount);
+            System.out.printf("проиграл! Было загадано слово: %s", word);
+        }
         System.out.println();
         enteredCharacters.clear();
     }
@@ -107,7 +105,7 @@ public class Game {
         return check;
     }
 
-    private static void printGameState(){
+    private static void printGameState() {
         System.out.printf("введённые буквы: %s", enteredCharacters);
         System.out.println();
         System.out.printf("количество ошибок: %d", errorCount);
