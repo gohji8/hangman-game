@@ -12,14 +12,18 @@ public class Mask {
         return mask;
     }
 
-    public static void openingMask(int characterPlace, String word, List<Character> mask) {
-        mask.set(characterPlace, word.charAt(characterPlace));
+    public static void openMask(String inputCharacter, String word, List<Character> mask) {
+        for (int i = 0; i < word.length(); i++) {
+            if (word.charAt(i) == inputCharacter.charAt(0)) {
+                mask.set(i, word.charAt(i));
+            }
+        }
     }
 
     public static void printMask(List<Character> mask) {
         System.out.print("Загаданное слово: ");
-        for (int i = 0; i < mask.size(); i++) {
-            System.out.print(mask.get(i));
+        for (Character character : mask) {
+            System.out.print(character);
         }
         System.out.println();
     }
