@@ -16,7 +16,7 @@ public class Game {
     private static final String MENU_ERROR = """
             for start press 1
             for exit press 2
-            """;
+            """; //todo сомнительный нейминг
     private static final Scanner scanner = new Scanner(System.in);
     private static final Set<String> enteredCharacters = new LinkedHashSet<>();
 
@@ -38,22 +38,25 @@ public class Game {
 
     private static void gameLoop() {
         int errorCount = 0;
-        String word = ChoiceOfWords.returnRandomWord();
+        String word = WordChoice.getRandomWord();
         List<Character> mask = Mask.createMask(word);
 
         do {
             HangmanRender.render(errorCount);
             Mask.printMask(mask);
-            System.out.print("введённые буквы: ");
-            System.out.println(enteredCharacters);
+            System.out.printf("введённые буквы: %s", enteredCharacters);
+            System.out.println();
             System.out.printf("количество ошибок: %d", errorCount);
             System.out.println();
-            String enteredLetter = inputtingCharacter();
+            System.out.print("введите букву: ");
+            String enteredLetter = chekInputCharacter();
 
             if (enteredCharacters.contains(enteredLetter)) {
                 System.out.println("буква уже вводилась");
-            } else if (checkingInputtedCharacter(enteredLetter, word, mask)) {
+            } else if (chekPresenceLetterInWord(enteredLetter, word)) {
                 System.out.println("верно!");
+                enteredCharacters.add(enteredLetter);
+                Mask.openMask(enteredLetter, word, mask);
                 if (!(mask.contains('*'))) {
                     System.out.print("ты победил! это ");
                     System.out.println(word);
@@ -76,34 +79,27 @@ public class Game {
         }
     }
 
-
-    private static String inputtingCharacter() {
-        System.out.print("введите букву: ");
-        String inputCharacter = scanner.nextLine().toLowerCase().trim();
+    private static String chekInputCharacter() {
         String regex = "[а-яё]";
         Pattern pattern = Pattern.compile(regex);
+        String inputCharacter = scanner.nextLine().toLowerCase().trim();
         Matcher matcher = pattern.matcher(inputCharacter);
 
-        while (true) {
-            if (matcher.matches()) {
-                break;
-            } else {
-                System.out.print("ввести можно только одну русскую букву: ");
-                inputCharacter = scanner.nextLine();
-                matcher = pattern.matcher(inputCharacter);
-            }
+        while (!matcher.matches()) {
+            System.out.print("ввести можно только одну русскую букву: ");
+            inputCharacter = scanner.nextLine();
+            matcher = pattern.matcher(inputCharacter);
         }
         System.out.println();
         return inputCharacter;
     }
 
-    private static boolean checkingInputtedCharacter(String inputCharacter, String word, List<Character> mask) {
+    private static boolean chekPresenceLetterInWord(String inputCharacter, String word){
         boolean check = false;
         for (int i = 0; i < word.length(); i++) {
             if (word.charAt(i) == inputCharacter.charAt(0)) {
-                Mask.openingMask(i, word, mask);
                 check = true;
-                enteredCharacters.add(inputCharacter);
+                break;
             }
         }
         return check;
