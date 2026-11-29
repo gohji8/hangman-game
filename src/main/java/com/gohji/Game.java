@@ -19,6 +19,8 @@ public class Game {
             """; //todo сомнительный нейминг
     private static final Scanner scanner = new Scanner(System.in);
     private static final Set<String> enteredCharacters = new LinkedHashSet<>();
+    private static int errorCount = 0;
+    private static String word = "";
 
     public static void startGame() {
         System.out.print(MENU);
@@ -37,8 +39,8 @@ public class Game {
     }
 
     private static void gameLoop() {
-        int errorCount = 0;
-        String word = WordChoice.getRandomWord();
+        errorCount = 0;
+        word = WordChoice.getRandomWord();
         List<Character> mask = Mask.createMask(word);
 
         do {
@@ -58,8 +60,7 @@ public class Game {
                 enteredCharacters.add(enteredLetter);
                 Mask.openMask(enteredLetter, word, mask);
                 if (!(mask.contains('*'))) {
-                    System.out.print("ты победил! это ");
-                    System.out.println(word);
+                    System.out.printf("ты победил! это %s", word);
                     System.out.println();
                     enteredCharacters.clear();
                     return;
@@ -71,12 +72,15 @@ public class Game {
             }
         } while (errorCount < 6);
         {
-            HangmanRender.render(errorCount);
-            System.out.print("проиграл! Было загадано слово: ");
-            System.out.println(word);
-            System.out.println();
-            enteredCharacters.clear();
+            gameOver();
         }
+    }
+
+    private static void gameOver() {
+        HangmanRender.render(errorCount);
+        System.out.printf("проиграл! Было загадано слово: %s", word);
+        System.out.println();
+        enteredCharacters.clear();
     }
 
     private static String chekInputCharacter() {
@@ -94,7 +98,7 @@ public class Game {
         return inputCharacter;
     }
 
-    private static boolean chekPresenceLetterInWord(String inputCharacter, String word){
+    private static boolean chekPresenceLetterInWord(String inputCharacter, String word) {
         boolean check = false;
         for (int i = 0; i < word.length(); i++) {
             if (word.charAt(i) == inputCharacter.charAt(0)) {
