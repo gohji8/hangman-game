@@ -21,13 +21,15 @@ public class Game {
     private static final Set<String> enteredCharacters = new LinkedHashSet<>();
     private static int errorCount = 0;
     private static String word = "";
+    private static String inputtedLetter;
 
     public static void startGame() {
         System.out.print(MENU);
+
         while (true) {
             String choicePlayer = scanner.nextLine();
             if (choicePlayer.equals(START)) {
-                gameLoop();
+                startGameLoop();
                 System.out.print(MENU_ERROR);
             } else if (choicePlayer.equals(EXIT)) {
                 System.out.println("bye!");
@@ -38,7 +40,7 @@ public class Game {
         }
     }
 
-    private static void gameLoop() {
+    private static void startGameLoop() {
         errorCount = 0;
         word = WordChoice.getRandomWord();
         List<Character> mask = Mask.createMask(word);
@@ -46,19 +48,16 @@ public class Game {
         do {
             HangmanRender.render(errorCount);
             Mask.printMask(mask);
-            System.out.printf("введённые буквы: %s", enteredCharacters);
-            System.out.println();
-            System.out.printf("количество ошибок: %d", errorCount);
-            System.out.println();
-            System.out.print("введите букву: ");
-            String enteredLetter = chekInputCharacter();
+            printGameState();
+            inputtedLetter = scanner.nextLine().toLowerCase().trim();
+            chekInputCharacter(inputtedLetter);
 
-            if (enteredCharacters.contains(enteredLetter)) {
+            if (enteredCharacters.contains(inputtedLetter)) {
                 System.out.println("буква уже вводилась");
-            } else if (chekPresenceLetterInWord(enteredLetter, word)) {
+            } else if (chekPresenceLetterInWord(inputtedLetter, word)) {
                 System.out.println("верно!");
-                enteredCharacters.add(enteredLetter);
-                Mask.openMask(enteredLetter, word, mask);
+                enteredCharacters.add(inputtedLetter);
+                Mask.openMask(inputtedLetter, word, mask);
                 if (!(mask.contains('*'))) {
                     System.out.printf("ты победил! это %s", word);
                     System.out.println();
@@ -67,7 +66,7 @@ public class Game {
                 }
             } else {
                 errorCount++;
-                enteredCharacters.add(enteredLetter);
+                enteredCharacters.add(inputtedLetter);
                 System.out.println("увы, такой буквы нет");
             }
         } while (errorCount < 6);
@@ -83,19 +82,18 @@ public class Game {
         enteredCharacters.clear();
     }
 
-    private static String chekInputCharacter() {
+    private static void chekInputCharacter(String inputLetter) {
         String regex = "[а-яё]";
         Pattern pattern = Pattern.compile(regex);
-        String inputCharacter = scanner.nextLine().toLowerCase().trim();
-        Matcher matcher = pattern.matcher(inputCharacter);
+        Matcher matcher = pattern.matcher(inputLetter);
 
         while (!matcher.matches()) {
             System.out.print("ввести можно только одну русскую букву: ");
-            inputCharacter = scanner.nextLine();
-            matcher = pattern.matcher(inputCharacter);
+            inputLetter = scanner.nextLine().toLowerCase().trim();
+            matcher = pattern.matcher(inputLetter);
         }
+        inputtedLetter = inputLetter;
         System.out.println();
-        return inputCharacter;
     }
 
     private static boolean chekPresenceLetterInWord(String inputCharacter, String word) {
@@ -107,5 +105,13 @@ public class Game {
             }
         }
         return check;
+    }
+
+    private static void printGameState(){
+        System.out.printf("введённые буквы: %s", enteredCharacters);
+        System.out.println();
+        System.out.printf("количество ошибок: %d", errorCount);
+        System.out.println();
+        System.out.print("введите букву: ");
     }
 }
