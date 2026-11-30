@@ -12,9 +12,9 @@ public class Mask {
         return mask;
     }
 
-    public static void openMask(String inputCharacter, String word, List<Character> mask) {
+    public static void openMask(String inputLetter, String word, List<Character> mask) {
         for (int i = 0; i < word.length(); i++) {
-            if (word.charAt(i) == inputCharacter.charAt(0)) {
+            if (word.charAt(i) == inputLetter.charAt(0)) {
                 mask.set(i, word.charAt(i));
             }
         }

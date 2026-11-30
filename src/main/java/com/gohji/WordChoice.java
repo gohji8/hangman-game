@@ -7,10 +7,9 @@ import java.util.*;
 
 public class WordChoice {
     private static final List<String> words = new ArrayList<>();
-    private static final Set<String> usedWords = new HashSet<>();
     private static final Random random = new Random();
 
-    private static void readFile() {
+    public static void readFile() {
         try (BufferedReader reader = new BufferedReader(new FileReader("src\\main\\resources\\words.txt"))) {
             String word;
             while ((word = reader.readLine()) != null) {
@@ -22,15 +21,9 @@ public class WordChoice {
     }
 
     public static String getRandomWord() {
-        readFile();
         String randomWord;
-        do {
-            int index = random.nextInt(words.size());
-            randomWord = words.get(index);
-        } while (usedWords.contains(randomWord));
-        {
-            usedWords.add(randomWord);
-        }
+        int index = random.nextInt(words.size());
+        randomWord = words.get(index);
         return randomWord;
     }
 }
