@@ -67,6 +67,7 @@ Hangman — это классическая текстовая игра, в ко
 git clone https://github.com/gohji8/hangman-game.git
 cd hangman-game
 
-3. Запустить через Maven командой: mvn compile exec:java
+2. Запустить через Maven командой: mvn compile exec:java
 
-    ⭐ Если проект вам понравился — поставьте звёздочку!
+
+⭐ Если проект вам понравился — поставьте звёздочку!
