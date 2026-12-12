@@ -66,12 +66,11 @@ public class Game {
 
     private static void finishGame() {
         if (errorCount < 6) {
-            System.out.printf("ты победил! это %s", word);
+            System.out.println("ты победил! это " + word);
         } else {
             HangmanRender.render(errorCount);
-            System.out.printf("проиграл! Было загадано слово: %s", word);
+            System.out.println("проиграл! Было загадано слово: " + word);
         }
-        System.out.println();
         System.out.println();
         enteredLetters.clear();
     }
@@ -101,10 +100,8 @@ public class Game {
     }
 
     private static void printGameState() {
-        System.out.printf("введённые буквы: %s", enteredLetters);
-        System.out.println();
-        System.out.printf("количество ошибок: %d", errorCount);
-        System.out.println();
+        System.out.println("введённые буквы: " + enteredLetters);
+        System.out.println("количество ошибок: " + errorCount);
         System.out.print("введите букву: ");
     }
 }
