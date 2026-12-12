@@ -50,7 +50,7 @@ public class Game {
 
             if (enteredLetters.contains(inputLetter)) {
                 System.out.println("буква уже вводилась");
-            } else if (checkPresenceLetterInWord(inputLetter, word)) {
+            } else if (word.contains(inputLetter)) {
                 System.out.println("верно!");
                 enteredLetters.add(inputLetter);
                 Mask.openMask(inputLetter, word, mask);
