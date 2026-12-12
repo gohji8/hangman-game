@@ -22,7 +22,6 @@ public class Game {
 
     public static void startGame() {
         System.out.print(MENU);
-        WordChoice.readFile();
         while (true) {
             String choicePlayer = scanner.nextLine();
             if (choicePlayer.equals(START)) {
@@ -39,7 +38,7 @@ public class Game {
 
     private static void startGameLoop() {
         errorCount = 0;
-        word = WordChoice.getRandomWord();
+        word = WordChoice.getRandomWord("src\\main\\resources\\words.txt");
         List<Character> mask = Mask.createMask(word);
 
         do {
