@@ -18,6 +18,7 @@ public class Game {
     private static final Scanner scanner = new Scanner(System.in);
     private static final Set<String> enteredLetters = new LinkedHashSet<>();
     private static int errorCount = 0;
+    private static final int MAX_ERROR = 6;
     private static String word;
 
     public static void startGame() {
@@ -58,13 +59,13 @@ public class Game {
                 enteredLetters.add(inputLetter);
                 System.out.println("увы, такой буквы нет");
             }
-        } while (errorCount < 6 && mask.contains(Mask.MASK_SYMBOL));
-        finishGame();
+        } while (!isGameOver(mask));
+        finishGame(mask);
     }
 
 
-    private static void finishGame() {
-        if (errorCount < 6) {
+    private static void finishGame(List<Character> mask) {
+        if (isWin(mask)) {
             System.out.println("ты победил! это " + word);
         } else {
             HangmanRender.render(errorCount);
@@ -100,5 +101,17 @@ public class Game {
         System.out.println("введённые буквы: " + enteredLetters);
         System.out.println("количество ошибок: " + errorCount);
         System.out.print("введите букву: ");
+    }
+
+    private static boolean isGameOver(List<Character> mask) {
+        return isWin(mask) || isLose();
+    }
+
+    private static boolean isWin(List<Character> mask) {
+        return  !mask.contains(Mask.MASK_SYMBOL);
+    }
+
+    private static boolean isLose() {
+        return errorCount >= MAX_ERROR;
     }
 }
