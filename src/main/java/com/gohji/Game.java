@@ -66,12 +66,10 @@ public class Game {
 
     private static void finishGame(List<Character> mask) {
         if (isWin(mask)) {
-            System.out.println("ты победил! это " + word);
+            printWinMessage();
         } else {
-            HangmanRender.render(errorCount);
-            System.out.println("проиграл! Было загадано слово: " + word);
+            printLoseMessage();
         }
-        System.out.println();
         enteredLetters.clear();
     }
 
@@ -88,19 +86,19 @@ public class Game {
         return inputLetter;
     }
 
-    private static boolean checkPresenceLetterInWord(String inputCharacter, String word) {
-        for (int i = 0; i < word.length(); i++) {
-            if (word.charAt(i) == inputCharacter.charAt(0)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     private static void printGameState() {
         System.out.println("введённые буквы: " + enteredLetters);
         System.out.println("количество ошибок: " + errorCount);
         System.out.print("введите букву: ");
+    }
+
+    private static void printWinMessage() {
+        System.out.println("ты победил! это " + word);
+    }
+
+    private static void printLoseMessage() {
+        HangmanRender.render(errorCount);
+        System.out.println("проиграл! Было загадано слово: " + word);
     }
 
     private static boolean isGameOver(List<Character> mask) {
@@ -108,7 +106,7 @@ public class Game {
     }
 
     private static boolean isWin(List<Character> mask) {
-        return  !mask.contains(Mask.MASK_SYMBOL);
+        return !mask.contains(Mask.MASK_SYMBOL);
     }
 
     private static boolean isLose() {
