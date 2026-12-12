@@ -38,6 +38,7 @@ public class Game {
     }
 
     private static void startGameLoop() {
+        enteredLetters.clear();
         errorCount = 0;
         word = WordChoice.getRandomWord("src\\main\\resources\\words.txt");
         List<Character> mask = Mask.createMask(word);
@@ -70,7 +71,6 @@ public class Game {
         } else {
             printLoseMessage();
         }
-        enteredLetters.clear();
     }
 
     private static String readValidLetter() {
@@ -82,7 +82,6 @@ public class Game {
             inputLetter = scanner.nextLine().toLowerCase().trim();
             matcher = LETTER_PATTERN.matcher(inputLetter);
         }
-        System.out.println();
         return inputLetter;
     }
 
