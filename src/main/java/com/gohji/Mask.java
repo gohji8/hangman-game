@@ -4,10 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Mask {
+    public static final char MASK_SYMBOL = '*';
+
     public static List<Character> createMask(String randomWord) {
         List<Character> mask = new ArrayList<>();
         for (int i = 0; i < randomWord.length(); i++) {
-            mask.add('*');
+            mask.add(MASK_SYMBOL);
         }
         return mask;
     }

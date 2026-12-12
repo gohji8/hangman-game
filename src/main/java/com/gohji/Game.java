@@ -10,9 +10,9 @@ public class Game {
     private static final String MENU = """
                HANGMAN
             =================
-            for start press 1
-            for exit press 2
-            """;
+            for start press '%s'
+            for exit press '%s'
+            """.formatted(START, EXIT);
     private static final String LETTER_REGEX = "[а-яё]";
     private static final Pattern LETTER_PATTERN = Pattern.compile(LETTER_REGEX);
     private static final Scanner scanner = new Scanner(System.in);
@@ -59,7 +59,7 @@ public class Game {
                 enteredLetters.add(inputLetter);
                 System.out.println("увы, такой буквы нет");
             }
-        } while (errorCount < 6 && mask.contains('*'));
+        } while (errorCount < 6 && mask.contains(Mask.MASK_SYMBOL));
         finishGame();
     }
 
