@@ -88,14 +88,12 @@ public class Game {
     }
 
     private static boolean checkPresenceLetterInWord(String inputCharacter, String word) {
-        boolean check = false;
         for (int i = 0; i < word.length(); i++) {
             if (word.charAt(i) == inputCharacter.charAt(0)) {
-                check = true;
-                break;
+                return true;
             }
         }
-        return check;
+        return false;
     }
 
     private static void printGameState() {
